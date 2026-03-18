@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetGuard – À propos</title>
+  <meta name="description" content="Découvrez l'équipe NetGuard, experts en cybersécurité au Maroc." />
+  <meta property="og:title" content="NetGuard – Notre équipe" />
+  <meta property="og:description" content="Des experts passionnés de cybersécurité à votre service." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
+    .mission-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 2rem; }
+    .mission-box h3 { color: var(--accent); margin-bottom: 1rem; font-size: 1.1rem; }
+    .mission-box p { color: var(--muted); font-size: 0.92rem; }
+    .values-list { list-style: none; margin-top: 1rem; }
+    .values-list li { color: var(--muted); padding: 0.4rem 0; font-size: 0.92rem; }
+    .values-list li::before { content: "✦ "; color: var(--accent); }
+    @media (max-width: 600px) { .mission-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">Net<span>Guard</span></div>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="about.html" class="active">À propos</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Galerie</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" style="padding: 3rem 2rem;">
+      <h1>🏢 À propos de NetGuard</h1>
+      <p>Une équipe passionnée, engagée à sécuriser votre avenir numérique.</p>
+    </div>
+
+    <div class="section">
+
+      <!-- MISSION & VISION -->
+      <h2 class="section-title">Mission &amp; Vision</h2>
+      <div class="mission-grid">
+        <div class="mission-box">
+          <h3>🎯 Notre Mission</h3>
+          <p>Protéger les entreprises marocaines et africaines contre les cybermenaces croissantes, en offrant des solutions de sécurité accessibles, efficaces et adaptées aux réalités locales.</p>
+        </div>
+        <div class="mission-box">
+          <h3>🔭 Notre Vision</h3>
+          <p>Devenir le leader régional en cybersécurité au Maghreb d'ici 2030, en contribuant activement à la construction d'un écosystème numérique sûr et résilient.</p>
+        </div>
+      </div>
+
+      <!-- VALEURS -->
+      <h2 class="section-title" style="margin-bottom: 1.5rem;">Nos Valeurs</h2>
+      <ul class="values-list" style="margin-bottom: 3rem;">
+        <li><strong>Intégrité</strong> – Nous pratiquons un hacking éthique avec des règles d'engagement strictes.</li>
+        <li><strong>Excellence</strong> – Nos experts maintiennent leurs certifications à jour (CEH, OSCP, CISSP).</li>
+        <li><strong>Transparence</strong> – Rapports clairs, sans jargon inutile, compréhensibles par tous.</li>
+        <li><strong>Réactivité</strong> – Intervention en moins de 4h en cas d'incident critique.</li>
+        <li><strong>Formation</strong> – Nous partageons nos connaissances pour renforcer l'écosystème local.</li>
+      </ul>
+
+      <!-- ÉQUIPE -->
+      <h2 class="section-title">Notre Équipe</h2>
+      <p class="section-subtitle">Des experts certifiés avec des années d'expérience terrain.</p>
+      <div class="team-grid">
+
+        <figure>
+          <div class="avatar-big" role="img" aria-label="Photo de Loqman">👨‍💻</div>
+          <figcaption>
+            <h3>Loqman Elbahlouli</h3>
+            <p>CEO &amp; Expert Pentesting</p>
+            <p style="color: var(--dimmed); font-size:0.8rem; margin-top:0.3rem;">OSCP, CEH | ENSET 2025</p>
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="avatar-big" role="img" aria-label="Photo de Salma">👩‍💻</div>
+          <figcaption>
+            <h3>Salma Rachidi</h3>
+            <p>Responsable SOC &amp; SIEM</p>
+            <p style="color: var(--dimmed); font-size:0.8rem; margin-top:0.3rem;">CISSP | 6 ans d'expérience</p>
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="avatar-big" role="img" aria-label="Photo de Youssef">👨‍🔬</div>
+          <figcaption>
+            <h3>Youssef Amrani</h3>
+            <p>Ingénieur Réseaux &amp; Cloud</p>
+            <p style="color: var(--dimmed); font-size:0.8rem; margin-top:0.3rem;">CCNA, AWS Security</p>
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="avatar-big" role="img" aria-label="Photo de Nadia">👩‍🏫</div>
+          <figcaption>
+            <h3>Nadia Benali</h3>
+            <p>Formatrice &amp; Consultante RGPD</p>
+            <p style="color: var(--dimmed); font-size:0.8rem; margin-top:0.3rem;">CISM | Juriste IT</p>
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="avatar-big" role="img" aria-label="Photo de Omar">🧑‍💼</div>
+          <figcaption>
+            <h3>Omar Tazi</h3>
+            <p>Analyste Forensique</p>
+            <p style="color: var(--dimmed); font-size:0.8rem; margin-top:0.3rem;">CHFI | Malware Analysis</p>
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="avatar-big" role="img" aria-label="Photo de Fatima">👩‍💻</div>
+          <figcaption>
+            <h3>Fatima Zohra El Idrissi</h3>
+            <p>Développeuse Sécurité</p>
+            <p style="color: var(--dimmed); font-size:0.8rem; margin-top:0.3rem;">SAST/DAST | DevSecOps</p>
+          </figcaption>
+        </figure>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NetGuard</h4>
+        <p>Expert en cybersécurité basé au Maroc. Protection, audit et formation depuis 2020.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Galerie</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 <span>NetGuard</span> SARL – Tous droits réservés | Mohammedia, Maroc</p>
+    </div>
+  </footer>
+
+</body>
+</html>

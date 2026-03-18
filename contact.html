@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetGuard – Contact</title>
+  <meta name="description" content="Contactez NetGuard pour vos besoins en cybersécurité." />
+  <meta property="og:title" content="NetGuard – Contactez-nous" />
+  <meta property="og:description" content="Notre équipe vous répond en moins de 24h." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">Net<span>Guard</span></div>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Galerie</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" style="padding: 3rem 2rem;">
+      <h1>📬 Contactez-nous</h1>
+      <p>Notre équipe vous répond sous 24h – urgences traitées en moins de 4h.</p>
+    </div>
+
+    <div class="section">
+
+      <div class="contact-grid">
+
+        <!-- INFOS DE CONTACT -->
+        <aside>
+          <h2 class="section-title">Informations</h2>
+          <div class="contact-info" style="margin-top: 1.5rem;">
+
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div class="info-text">
+                <strong>Adresse</strong>
+                <p>123 Boulevard Mohammed V<br />Mohammedia 28800, Maroc</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">📞</div>
+              <div class="info-text">
+                <strong>Téléphone</strong>
+                <a href="tel:+212522000000">+212 5 22 00 00 00</a><br />
+                <a href="tel:+212600000000" style="color: var(--dimmed); font-size: 0.85rem;">+212 6 00 00 00 00 (urgences)</a>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">✉️</div>
+              <div class="info-text">
+                <strong>Email</strong>
+                <a href="mailto:contact@netguard.ma">contact@netguard.ma</a><br />
+                <a href="mailto:urgent@netguard.ma" style="color: var(--dimmed); font-size: 0.85rem;">urgent@netguard.ma (incidents)</a>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">🕐</div>
+              <div class="info-text">
+                <strong>Horaires</strong>
+                <p>Lundi – Vendredi : 9h – 18h<br />SOC : 24h/24, 7j/7</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">🌐</div>
+              <div class="info-text">
+                <strong>Réseaux sociaux</strong>
+                <p>
+                  <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+                  <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer">Twitter/X</a> ·
+                  <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+        <!-- FORMULAIRE DE CONTACT -->
+        <section aria-labelledby="h-contact-form">
+          <h2 class="section-title" id="h-contact-form">Envoyez un message</h2>
+          <form class="contact-form" action="#" method="post" style="margin-top: 1.5rem;" novalidate>
+
+            <div class="field">
+              <label for="c-nom">Nom complet <span style="color:#ff4a4a">*</span></label>
+              <input type="text" id="c-nom" name="nom" placeholder="Votre nom complet" required minlength="3" autocomplete="name" />
+            </div>
+
+            <div class="field">
+              <label for="c-email">Email <span style="color:#ff4a4a">*</span></label>
+              <input type="email" id="c-email" name="email" placeholder="vous@exemple.com" required autocomplete="email" />
+            </div>
+
+            <div class="field">
+              <label for="c-tel">Téléphone</label>
+              <input type="tel" id="c-tel" name="tel" placeholder="+212 6 00 00 00 00" autocomplete="tel" />
+            </div>
+
+            <div class="field">
+              <label for="c-sujet">Sujet <span style="color:#ff4a4a">*</span></label>
+              <select id="c-sujet" name="sujet" required>
+                <option value="">-- Choisissez un sujet --</option>
+                <option value="audit">Demande d'audit de sécurité</option>
+                <option value="pentest">Test d'intrusion</option>
+                <option value="formation">Formation</option>
+                <option value="soc">SOC &amp; Monitoring</option>
+                <option value="incident">Incident de sécurité (urgent)</option>
+                <option value="devis">Demande de devis</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="c-entreprise">Entreprise / Organisation</label>
+              <input type="text" id="c-entreprise" name="entreprise" placeholder="Nom de votre entreprise" autocomplete="organization" />
+            </div>
+
+            <div class="field">
+              <label for="c-message">Message <span style="color:#ff4a4a">*</span></label>
+              <textarea id="c-message" name="message" placeholder="Décrivez votre besoin en détail..." required minlength="20" maxlength="2000"></textarea>
+            </div>
+
+            <div style="display:flex; align-items:flex-start; gap:0.7rem; margin-bottom:1rem; background:var(--bg3); padding:1rem; border-radius:6px; border:1px solid var(--border);">
+              <input type="checkbox" id="c-rgpd" name="rgpd" required style="margin-top:3px; accent-color: var(--accent);" />
+              <label for="c-rgpd" style="font-weight:normal; color:var(--muted); font-size:0.88rem;">
+                J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la
+                <a href="#" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>. <span style="color:#ff4a4a">*</span>
+              </label>
+            </div>
+
+            <button type="submit">📩 Envoyer le message</button>
+
+          </form>
+        </section>
+
+      </div>
+
+      <!-- CARTE IFRAME -->
+      <div class="map-wrapper" style="margin-top: 3rem;">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-7.4284%2C33.6858%2C-7.3284%2C33.7358&amp;layer=mapnik&amp;marker=33.7108%2C-7.3784"
+          title="Localisation NetGuard – Mohammedia, Maroc"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          sandbox="allow-scripts allow-same-origin">
+        </iframe>
+        <p style="background:var(--bg2); color:var(--dimmed); font-size:0.82rem; padding:0.6rem 1rem; text-align:center;">
+          📍 NetGuard – Mohammedia, Maroc |
+          <a href="https://www.openstreetmap.org/?mlat=33.7108&mlon=-7.3784" target="_blank" rel="noopener noreferrer">Voir sur OpenStreetMap</a>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NetGuard</h4>
+        <p>Expert en cybersécurité basé au Maroc. Protection, audit et formation depuis 2020.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Galerie</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#audit">Audit de sécurité</a></li>
+          <li><a href="services.html#pentest">Pentesting</a></li>
+          <li><a href="services.html#formation">Formation</a></li>
+          <li><a href="services.html#soc">SOC &amp; Monitoring</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 <span>NetGuard</span> SARL – Tous droits réservés | Mohammedia, Maroc</p>
+    </div>
+  </footer>
+
+</body>
+</html>

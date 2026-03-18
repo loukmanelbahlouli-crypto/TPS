@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetGuard – Galerie</title>
+  <meta name="description" content="Galerie de projets et réalisations NetGuard en cybersécurité." />
+  <meta property="og:title" content="NetGuard – Galerie" />
+  <meta property="og:description" content="Découvrez nos projets et réalisations en cybersécurité." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .filter-bar { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .filter-btn {
+      background: var(--bg2); border: 1px solid var(--border);
+      color: var(--accent2); padding: 0.45rem 1.2rem;
+      border-radius: 20px; cursor: pointer; font-size: 0.85rem;
+      transition: all 0.25s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(0,212,255,0.12); border-color: var(--accent); color: var(--accent);
+    }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+    .stat-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; text-align: center; }
+    .stat-box .num { font-size: 2rem; font-weight: 900; color: var(--accent); display: block; }
+    .stat-box .lbl { color: var(--dimmed); font-size: 0.82rem; margin-top: 0.3rem; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">Net<span>Guard</span></div>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html" class="active">Galerie</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" style="padding: 3rem 2rem;">
+      <h1>🖼️ Galerie &amp; Réalisations</h1>
+      <p>Nos projets, outils et interventions en images.</p>
+    </div>
+
+    <div class="section">
+
+      <!-- STATS -->
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="num">120+</span>
+          <span class="lbl">Clients protégés</span>
+        </div>
+        <div class="stat-box">
+          <span class="num">350+</span>
+          <span class="lbl">Audits réalisés</span>
+        </div>
+        <div class="stat-box">
+          <span class="num">1 200+</span>
+          <span class="lbl">Personnes formées</span>
+        </div>
+        <div class="stat-box">
+          <span class="num">99,9%</span>
+          <span class="lbl">Disponibilité SOC</span>
+        </div>
+        <div class="stat-box">
+          <span class="num">4h</span>
+          <span class="lbl">Temps de réponse</span>
+        </div>
+      </div>
+
+      <!-- FILTRE -->
+      <h2 class="section-title">Nos réalisations</h2>
+      <div class="filter-bar" role="toolbar" aria-label="Filtres galerie">
+        <button class="filter-btn active" type="button">Tout</button>
+        <button class="filter-btn" type="button">Pentesting</button>
+        <button class="filter-btn" type="button">SOC</button>
+        <button class="filter-btn" type="button">Formation</button>
+        <button class="filter-btn" type="button">Cloud</button>
+      </div>
+
+      <!-- GALERIE - Images responsives avec picture/srcset -->
+      <div class="gallery-grid">
+
+        <article class="gallery-item">
+          <div class="gallery-img" role="img" aria-label="Dashboard SOC en temps réel">📊</div>
+          <div class="gallery-caption">
+            <p style="color: var(--accent2); font-weight:bold;">Dashboard SOC Temps Réel</p>
+            <p>Déploiement d'un SIEM centralisé pour une banque régionale – monitoring de 500+ équipements.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <picture>
+            <!-- Sources responsives (srcset) – placeholders car pas d'images réelles -->
+            <source
+              media="(min-width: 800px)"
+              srcset="../images/pentest-large.webp 1200w, ../images/pentest-medium.webp 800w"
+              type="image/webp" />
+            <source
+              media="(min-width: 400px)"
+              srcset="../images/pentest-medium.jpg 800w, ../images/pentest-small.jpg 400w" />
+            <img
+              src="../images/pentest-small.jpg"
+              srcset="../images/pentest-small.jpg 400w, ../images/pentest-medium.jpg 800w"
+              sizes="(max-width: 400px) 100vw, (max-width: 800px) 50vw, 33vw"
+              alt="Test d'intrusion – simulation d'attaque réseau"
+              width="400" height="225"
+              loading="lazy"
+              style="width:100%; height:180px; object-fit:cover; background:#0d1b2a; display:flex; align-items:center; justify-content:center; font-size:4rem;"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="gallery-img" role="img" aria-label="Test d'intrusion réseau" style="display:none;">🎯</div>
+          </picture>
+          <div class="gallery-caption">
+            <p style="color: var(--accent2); font-weight:bold;">Pentest Réseau Interne</p>
+            <p>Simulation d'attaque sur infrastructure d'une PME industrielle – découverte de 12 CVE critiques.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-img" role="img" aria-label="Formation cybersécurité en salle">🎓</div>
+          <div class="gallery-caption">
+            <p style="color: var(--accent2); font-weight:bold;">Formation RSSI – Casablanca</p>
+            <p>Atelier de 3 jours sur la gestion des incidents et la réponse aux ransomwares. 45 participants.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-img" role="img" aria-label="Audit application web OWASP">🌐</div>
+          <div class="gallery-caption">
+            <p style="color: var(--accent2); font-weight:bold;">Audit Web OWASP Top 10</p>
+            <p>Analyse d'une plateforme e-commerce – identification de failles XSS, SQLi et IDOR.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-img" role="img" aria-label="Migration sécurisée vers le cloud">☁️</div>
+          <div class="gallery-caption">
+            <p style="color: var(--accent2); font-weight:bold;">Migration Cloud Sécurisée</p>
+            <p>Accompagnement d'un groupe hôtelier dans sa migration AWS avec architecture Zero Trust.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-img" role="img" aria-label="CTF NetGuard Challenge 2024">🏆</div>
+          <div class="gallery-caption">
+            <p style="color: var(--accent2); font-weight:bold;">NetGuard CTF 2024</p>
+            <p>Organisation d'un challenge Capture The Flag réunissant 200 étudiants de 15 universités marocaines.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-img" role="img" aria-label="Analyse forensique malware">🔬</div>
+          <div class="gallery-caption">
+            <p style="color: var(--accent2); font-weight:bold;">Analyse Forensique Malware</p>
+            <p>Investigation post-incident sur une attaque APT ciblant une entreprise pharmaceutique.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-img" role="img" aria-label="Sécurisation Active Directory">🗂️</div>
+          <div class="gallery-caption">
+            <p style="color: var(--accent2); font-weight:bold;">Hardening Active Directory</p>
+            <p>Sécurisation de l'annuaire AD d'un groupe bancaire – GPO, tiering model, et PAW.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-img" role="img" aria-label="Conformité RGPD certification">📋</div>
+          <div class="gallery-caption">
+            <p style="color: var(--accent2); font-weight:bold;">Certification RGPD</p>
+            <p>Accompagnement complet d'un opérateur télécom dans l'obtention de sa conformité RGPD.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NetGuard</h4>
+        <p>Expert en cybersécurité basé au Maroc. Protection, audit et formation depuis 2020.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Galerie</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 <span>NetGuard</span> SARL – Tous droits réservés | Mohammedia, Maroc</p>
+    </div>
+  </footer>
+
+  <script>
+    // Filtre galerie simple
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
