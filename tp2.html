@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulaire d'inscription</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0a0f1e;
+      color: #e0e6f0;
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    h1 { color: #00d4ff; font-size: 2rem; margin-bottom: 0.3rem; letter-spacing: 2px; }
+    .subtitle { color: #7ecfee; margin-bottom: 2rem; font-size: 0.95rem; }
+
+    form {
+      background: #111827;
+      border: 1px solid #1e3a5f;
+      border-radius: 12px;
+      padding: 2rem;
+      width: 100%; max-width: 750px;
+    }
+
+    fieldset {
+      border: 1px solid #1e3a5f;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.8rem;
+    }
+    legend {
+      color: #00d4ff;
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 0 0.8rem;
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-grid .full { grid-column: 1 / -1; }
+
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    label { font-size: 0.85rem; color: #7ecfee; font-weight: 600; letter-spacing: 0.5px; }
+    label .req { color: #ff4a4a; margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="date"],
+    input[type="file"],
+    select,
+    textarea {
+      background: #0a0f1e;
+      border: 1px solid #1e3a5f;
+      color: #e0e6f0;
+      padding: 0.65rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #00d4ff;
+      box-shadow: 0 0 0 2px rgba(0,212,255,0.15);
+    }
+    input:invalid:not(:placeholder-shown) { border-color: #ff4a4a; }
+    input:valid:not(:placeholder-shown) { border-color: #2ecc71; }
+
+    textarea { resize: vertical; min-height: 100px; }
+
+    /* Radio / Checkbox groups */
+    .radio-group, .check-group {
+      display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.3rem;
+    }
+    .radio-group label, .check-group label {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.88rem; color: #b0c4d8;
+      cursor: pointer; font-weight: normal;
+    }
+    input[type="radio"], input[type="checkbox"] {
+      accent-color: #00d4ff;
+      width: 16px; height: 16px;
+      cursor: pointer;
+    }
+
+    /* Password strength */
+    .hint { font-size: 0.75rem; color: #4a6a8a; margin-top: 0.2rem; }
+
+    /* File input */
+    input[type="file"] { padding: 0.4rem 0.9rem; cursor: pointer; }
+    input[type="file"]::file-selector-button {
+      background: #1e3a5f;
+      color: #00d4ff;
+      border: 1px solid #00d4ff;
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-right: 0.8rem;
+      transition: background 0.2s;
+    }
+    input[type="file"]::file-selector-button:hover { background: #0d2a45; }
+
+    /* CGU */
+    .cgu-row {
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      margin-top: 1rem; padding: 1rem;
+      background: #0a0f1e; border-radius: 8px; border: 1px solid #1e3a5f;
+    }
+    .cgu-row input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; }
+    .cgu-row label { color: #b0c4d8; font-size: 0.88rem; font-weight: normal; }
+    .cgu-row label a { color: #00d4ff; }
+
+    /* Submit */
+    .submit-area { text-align: center; margin-top: 1rem; }
+    button[type="submit"] {
+      background: linear-gradient(135deg, #0077aa, #00d4ff);
+      color: #0a0f1e;
+      border: none;
+      padding: 0.9rem 3rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: opacity 0.3s, transform 0.2s;
+    }
+    button[type="submit"]:hover { opacity: 0.9; transform: translateY(-2px); }
+    button[type="reset"] {
+      background: transparent;
+      color: #4a6a8a;
+      border: 1px solid #1e3a5f;
+      padding: 0.9rem 2rem;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-left: 1rem;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    button[type="reset"]:hover { color: #7ecfee; border-color: #7ecfee; }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .full { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation TPs -->
+  <div style="background:#060b14; border-bottom:1px solid #1e3a5f; padding:0.5rem 1rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; width:100%;">
+    <a href="index.html" style="color:#4a6a8a; text-decoration:none; font-size:0.82rem; padding:0.3rem 0.8rem; border-radius:4px; border:1px solid #1e3a5f;" onmouseover="this.style.color='#00d4ff';this.style.borderColor='#00d4ff';" onmouseout="this.style.color='#4a6a8a';this.style.borderColor='#1e3a5f';">⬅ Accueil TPs</a>
+    <span style="color:#1e3a5f; line-height:2;">|</span>
+    <a href="tp1.html" style="color:#4a6a8a; text-decoration:none; font-size:0.82rem; padding:0.3rem 0.8rem; border-radius:4px; border:1px solid #1e3a5f;" onmouseover="this.style.color='#00d4ff';this.style.borderColor='#00d4ff';" onmouseout="this.style.color='#4a6a8a';this.style.borderColor='#1e3a5f';">TP 1 – CV</a>
+    <span style="color:#1e3a5f; line-height:2;">|</span>
+    <span style="color:#00d4ff; font-size:0.82rem; padding:0.3rem 0.8rem;">TP 2 – Formulaire</span>
+    <a href="site/index.html" style="color:#4a6a8a; text-decoration:none; font-size:0.82rem; padding:0.3rem 0.8rem; border-radius:4px; border:1px solid #1e3a5f;" onmouseover="this.style.color='#00d4ff';this.style.borderColor='#00d4ff';" onmouseout="this.style.color='#4a6a8a';this.style.borderColor='#1e3a5f';">TP 3 – Site NetGuard</a>
+  </div>
+
+  <h1>📋 Inscription</h1>
+  <p class="subtitle">Créez votre compte – tous les champs marqués <span style="color:#ff4a4a">*</span> sont obligatoires</p>
+
+  <form action="#" method="post" novalidate>
+
+    <!-- 1. INFORMATIONS PERSONNELLES -->
+    <fieldset>
+      <legend>👤 Informations personnelles</legend>
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="nom">Nom <span class="req">*</span></label>
+          <input type="text" id="nom" name="nom"
+            placeholder="Votre nom"
+            required minlength="2"
+            autocomplete="family-name" />
+        </div>
+
+        <div class="field">
+          <label for="prenom">Prénom <span class="req">*</span></label>
+          <input type="text" id="prenom" name="prenom"
+            placeholder="Votre prénom"
+            required minlength="2"
+            autocomplete="given-name" />
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" name="email"
+            placeholder="exemple@domaine.com"
+            required
+            autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="tel">Téléphone <span class="req">*</span></label>
+          <input type="tel" id="tel" name="tel"
+            placeholder="06 12 34 56 78"
+            pattern="^(0|\+212)[5-7][0-9]{8}$"
+            title="Numéro marocain : 06/07 suivi de 8 chiffres"
+            required
+            autocomplete="tel" />
+          <span class="hint">Format : 0612345678 ou +212612345678</span>
+        </div>
+
+        <div class="field">
+          <label for="dob">Date de naissance <span class="req">*</span></label>
+          <input type="date" id="dob" name="dob"
+            max="2008-03-18"
+            required
+            autocomplete="bday" />
+          <span class="hint">Vous devez avoir au moins 18 ans</span>
+        </div>
+
+        <div class="field">
+          <label>Genre <span class="req">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="genre" value="homme" required /> Homme</label>
+            <label><input type="radio" name="genre" value="femme" /> Femme</label>
+            <label><input type="radio" name="genre" value="autre" /> Autre</label>
+          </div>
+        </div>
+
+      </div>
+    </fieldset>
+
+    <!-- 2. SÉCURITÉ -->
+    <fieldset>
+      <legend>🔐 Sécurité du compte</legend>
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="password">Mot de passe <span class="req">*</span></label>
+          <input type="password" id="password" name="password"
+            placeholder="••••••••"
+            required
+            minlength="8"
+            pattern="^(?=.*[A-Z])(?=.*\d).{8,}$"
+            title="Au moins 8 caractères, 1 majuscule et 1 chiffre"
+            autocomplete="new-password" />
+          <span class="hint">Min. 8 caractères · 1 majuscule · 1 chiffre</span>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirmer le mot de passe <span class="req">*</span></label>
+          <input type="password" id="confirm" name="confirm"
+            placeholder="••••••••"
+            required minlength="8"
+            autocomplete="new-password" />
+        </div>
+
+      </div>
+    </fieldset>
+
+    <!-- 3. LOCALISATION -->
+    <fieldset>
+      <legend>🌍 Localisation</legend>
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="pays">Pays <span class="req">*</span></label>
+          <select id="pays" name="pays" required autocomplete="country-name">
+            <option value="">-- Sélectionnez --</option>
+            <option value="MA" selected>Maroc</option>
+            <option value="DZ">Algérie</option>
+            <option value="TN">Tunisie</option>
+            <option value="FR">France</option>
+            <option value="BE">Belgique</option>
+            <option value="CA">Canada</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="ville">Ville</label>
+          <input type="text" id="ville" name="ville"
+            list="villes-list"
+            placeholder="Votre ville"
+            autocomplete="address-level2" />
+          <datalist id="villes-list">
+            <option value="Casablanca" />
+            <option value="Rabat" />
+            <option value="Mohammedia" />
+            <option value="Marrakech" />
+            <option value="Fès" />
+            <option value="Tanger" />
+            <option value="Agadir" />
+          </datalist>
+        </div>
+
+      </div>
+    </fieldset>
+
+    <!-- 4. PROFIL -->
+    <fieldset>
+      <legend>🎯 Profil &amp; Centres d'intérêt</legend>
+      <div class="form-grid">
+
+        <div class="field full">
+          <label>Centres d'intérêt</label>
+          <div class="check-group">
+            <label><input type="checkbox" name="interets" value="cybersec" /> Cybersécurité</label>
+            <label><input type="checkbox" name="interets" value="dev" /> Développement</label>
+            <label><input type="checkbox" name="interets" value="reseaux" /> Réseaux</label>
+            <label><input type="checkbox" name="interets" value="ia" /> Intelligence Artificielle</label>
+            <label><input type="checkbox" name="interets" value="ctf" /> CTF / Hacking</label>
+            <label><input type="checkbox" name="interets" value="cloud" /> Cloud Computing</label>
+            <label><input type="checkbox" name="interets" value="mobile" /> Développement Mobile</label>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="bio">Biographie <span class="req">*</span></label>
+          <textarea id="bio" name="bio"
+            placeholder="Décrivez-vous en quelques mots..."
+            required minlength="20" maxlength="500"></textarea>
+          <span class="hint">20 à 500 caractères</span>
+        </div>
+
+        <div class="field full">
+          <label for="photo">Photo de profil</label>
+          <input type="file" id="photo" name="photo"
+            accept="image/png, image/jpeg, image/webp" />
+          <span class="hint">Formats acceptés : JPG, PNG, WebP – Max 5 Mo</span>
+        </div>
+
+      </div>
+    </fieldset>
+
+    <!-- CGU -->
+    <div class="cgu-row">
+      <input type="checkbox" id="cgu" name="cgu" required />
+      <label for="cgu">
+        J'ai lu et j'accepte les <a href="#" target="_blank" rel="noopener noreferrer">Conditions Générales d'Utilisation</a>
+        et la <a href="#" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a>.
+        <span class="req">*</span>
+      </label>
+    </div>
+
+    <!-- BOUTONS -->
+    <div class="submit-area">
+      <button type="submit">✅ Créer mon compte</button>
+      <button type="reset">🔄 Réinitialiser</button>
+    </div>
+
+  </form>
+
+  <script>
+    // Validation : âge minimum 18 ans
+    const dob = document.getElementById('dob');
+    dob.addEventListener('change', function () {
+      const birthDate = new Date(this.value);
+      const today = new Date();
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const m = today.getMonth() - birthDate.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
+      if (age < 18) {
+        this.setCustomValidity('Vous devez avoir au moins 18 ans pour vous inscrire.');
+      } else {
+        this.setCustomValidity('');
+      }
+    });
+
+    // Validation : confirmation mot de passe
+    const pwd = document.getElementById('password');
+    const confirm = document.getElementById('confirm');
+    confirm.addEventListener('input', function () {
+      if (this.value !== pwd.value) {
+        this.setCustomValidity('Les mots de passe ne correspondent pas.');
+      } else {
+        this.setCustomValidity('');
+      }
+    });
+    pwd.addEventListener('input', function () {
+      if (confirm.value && confirm.value !== this.value) {
+        confirm.setCustomValidity('Les mots de passe ne correspondent pas.');
+      } else {
+        confirm.setCustomValidity('');
+      }
+    });
+  </script>
+
+</body>
+</html>

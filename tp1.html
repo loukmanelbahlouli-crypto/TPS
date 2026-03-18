@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV – Étudiant en Cybersécurité</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0a0f1e;
+            color: #e0e6f0;
+            line-height: 1.7;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #0d1b2a, #1a2f4a);
+            border-bottom: 2px solid #00d4ff;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid #00d4ff;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            background: #1e3a5f;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        header h1 {
+            color: #00d4ff;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+        }
+
+        header p.subtitle {
+            color: #7ecfee;
+            font-size: 1.1rem;
+            margin-top: 0.4rem;
+        }
+
+        header p.tagline {
+            color: #aab8cc;
+            font-size: 0.95rem;
+            margin-top: 0.4rem;
+            font-style: italic;
+        }
+
+        /* NAV */
+        nav {
+            background: #111827;
+            border-bottom: 1px solid #1e3a5f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.8rem 1rem;
+        }
+
+        nav ul li a {
+            color: #7ecfee;
+            text-decoration: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        nav ul li a:hover {
+            color: #00d4ff;
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.08);
+        }
+
+        /* MAIN */
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        section h2 {
+            color: #00d4ff;
+            font-size: 1.5rem;
+            border-left: 4px solid #00d4ff;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .about-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 10px;
+            border: 2px solid #00d4ff;
+            background: #1e3a5f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            flex-shrink: 0;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .about-text p {
+            color: #b0c4d8;
+            margin-bottom: 0.8rem;
+        }
+
+        .about-text p span {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        /* SKILLS */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .skill-card {
+            background: #111827;
+            border: 1px solid #1e3a5f;
+            border-radius: 8px;
+            padding: 1rem 1.2rem;
+            transition: border-color 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: #00d4ff;
+        }
+
+        .skill-card h3 {
+            color: #7ecfee;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.6rem;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card ul li {
+            color: #b0c4d8;
+            font-size: 0.9rem;
+            padding: 0.2rem 0;
+        }
+
+        .skill-card ul li::before {
+            content: "▸ ";
+            color: #00d4ff;
+        }
+
+        /* FORMATIONS TABLE */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead tr {
+            background: #0d1b2a;
+        }
+
+        thead th {
+            color: #00d4ff;
+            padding: 0.9rem 1rem;
+            text-align: left;
+            border-bottom: 2px solid #00d4ff;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #1e3a5f;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #111827;
+        }
+
+        tbody td {
+            padding: 0.9rem 1rem;
+            color: #b0c4d8;
+            font-size: 0.9rem;
+        }
+
+        tbody td:first-child {
+            color: #7ecfee;
+            font-weight: bold;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .badge-current {
+            background: rgba(0, 212, 255, 0.15);
+            color: #00d4ff;
+            border: 1px solid #00d4ff;
+        }
+
+        .badge-done {
+            background: rgba(126, 207, 238, 0.1);
+            color: #7ecfee;
+            border: 1px solid #7ecfee;
+        }
+
+        /* SOCIAL */
+        .social-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .social-list li a {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #111827;
+            border: 1px solid #1e3a5f;
+            color: #7ecfee;
+            text-decoration: none;
+            padding: 0.7rem 1.4rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .social-list li a:hover {
+            color: #00d4ff;
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.08);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0d1b2a;
+            border-top: 2px solid #1e3a5f;
+            text-align: center;
+            padding: 1.5rem;
+            color: #4a6a8a;
+            font-size: 0.85rem;
+        }
+
+        footer span {
+            color: #00d4ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation TPs -->
+    <div
+        style="background:#060b14; border-bottom:1px solid #1e3a5f; padding:0.5rem 1rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="index.html"
+            style="color:#4a6a8a; text-decoration:none; font-size:0.82rem; padding:0.3rem 0.8rem; border-radius:4px; border:1px solid #1e3a5f; transition:all 0.2s;"
+            onmouseover="this.style.color='#00d4ff';this.style.borderColor='#00d4ff';"
+            onmouseout="this.style.color='#4a6a8a';this.style.borderColor='#1e3a5f';">⬅ Accueil TPs</a>
+        <span style="color:#1e3a5f; line-height:2;">|</span>
+        <span style="color:#00d4ff; font-size:0.82rem; padding:0.3rem 0.8rem;">TP 1 – CV</span>
+        <a href="tp2.html"
+            style="color:#4a6a8a; text-decoration:none; font-size:0.82rem; padding:0.3rem 0.8rem; border-radius:4px; border:1px solid #1e3a5f; transition:all 0.2s;"
+            onmouseover="this.style.color='#00d4ff';this.style.borderColor='#00d4ff';"
+            onmouseout="this.style.color='#4a6a8a';this.style.borderColor='#1e3a5f';">TP 2 – Formulaire</a>
+        <a href="site/index.html"
+            style="color:#4a6a8a; text-decoration:none; font-size:0.82rem; padding:0.3rem 0.8rem; border-radius:4px; border:1px solid #1e3a5f; transition:all 0.2s;"
+            onmouseover="this.style.color='#00d4ff';this.style.borderColor='#00d4ff';"
+            onmouseout="this.style.color='#4a6a8a';this.style.borderColor='#1e3a5f';">TP 3 – Site NetGuard</a>
+    </div>
+
+    <header>
+        <div class="avatar" role="img" aria-label="Avatar cybersécurité">🛡️</div>
+        <h1>Étudiant</h1>
+        <p class="subtitle">Étudiant Ingénieur – Cybersécurité &amp; Réseaux</p>
+        <p class="tagline">"Hacker éthique en devenir – ENSET Mohammedia"</p>
+    </header>
+
+    <nav aria-label="Navigation principale">
+        <ul>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#formations">Formations</a></li>
+            <li><a href="#social">Réseaux</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <!-- À PROPOS -->
+        <section id="about" aria-labelledby="h-about">
+            <h2 id="h-about">À propos</h2>
+            <div class="about-grid">
+                <div class="about-photo" role="img" aria-label="Photo de profil">👨‍💻</div>
+                <div class="about-text">
+                    <p>Bonjour ! Je suis étudiant ingénieur en 1ère année à
+                        <span>l'ENSET Mohammedia</span>, passionné par la <span>cybersécurité</span> et la protection
+                        des systèmes d'information.
+                    </p>
+                    <p>Mon parcours m'a amené des <span>Classes Préparatoires (CPGE)</span> vers l'ingénierie, avec une
+                        fascination grandissante pour la sécurité offensive et défensive, les réseaux, et le hacking
+                        éthique.</p>
+                    <p>J'aime explorer les vulnérabilités, participer à des <span>CTF (Capture The Flag)</span>, et
+                        approfondir mes connaissances en cryptographie, forensique et pentesting.</p>
+                    <p><strong>Objectif :</strong> Devenir ingénieur en cybersécurité et contribuer à la protection des
+                        infrastructures critiques.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPÉTENCES -->
+        <section id="competences" aria-labelledby="h-comp">
+            <h2 id="h-comp">Compétences</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>🌐 HTML</h3>
+                    <ul>
+                        <li>Structure sémantique</li>
+                        <li>Formulaires HTML5</li>
+                        <li>Balises multimédia</li>
+                        <li>Accessibilité (ARIA)</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>🎨 CSS</h3>
+                    <ul>
+                        <li>Flexbox &amp; Grid</li>
+                        <li>Responsive Design</li>
+                        <li>Animations CSS</li>
+                        <li>Variables CSS</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>🗄️ Base de données</h3>
+                    <ul>
+                        <li>SQL (MySQL)</li>
+                        <li>Modélisation MCD/MLD</li>
+                        <li>Jointures &amp; requêtes</li>
+                        <li>PhpMyAdmin</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>🔐 Cybersécurité</h3>
+                    <ul>
+                        <li>Pentesting (Kali Linux)</li>
+                        <li>OWASP Top 10</li>
+                        <li>CTF Challenges</li>
+                        <li>Wireshark / Nmap</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMATIONS -->
+        <section id="formations" aria-labelledby="h-form">
+            <h2 id="h-form">Formations &amp; Expériences</h2>
+            <div class="table-wrapper">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>2025 – présent</td>
+                            <td>ENSET Mohammedia</td>
+                            <td>CNC</td>
+                            <td><span class="badge badge-current">En cours</span></td>
+                        </tr>
+                        <tr>
+                            <td>2023 – 2025</td>
+                            <td>CPGE – ENSET Mohammedia</td>
+                            <td>Bac Scientifique</td>
+                            <td><span class="badge badge-done">Validé</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- RÉSEAUX SOCIAUX -->
+        <section id="social" aria-labelledby="h-social">
+            <h2 id="h-social">Réseaux &amp; Contact</h2>
+            <ul class="social-list">
+                <li>
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12" />
+                        </svg>
+                        GitHub
+                    </a>
+                </li>
+                <li>
+                    <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                        </svg>
+                        LinkedIn
+                    </a>
+                </li>
+                <li>
+                    <a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer" aria-label="TryHackMe">
+                        🎯 TryHackMe
+                    </a>
+                </li>
+                <li>
+                    <a href="https://hackthebox.com/" target="_blank" rel="noopener noreferrer"
+                        aria-label="Hack The Box">
+                        📦 Hack The Box
+                    </a>
+                </li>
+                <li>
+                    <a href="mailto:etudiant@example.com" aria-label="Email">
+                        ✉️ Email
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 <span>Étudiant</span> Ingénieur ENSET Mohammedia</p>
+        <p style="margin-top:0.5rem;">Passionné de cybersécurité 🛡️ | ENSET 2025 | CPGE 2023</p>
+    </footer>
+
+</body>
+
+</html>

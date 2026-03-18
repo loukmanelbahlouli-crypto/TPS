@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TPs HTML – Étudiant ENSET</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0a0f1e;
+      color: #e0e6f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    h1 {
+      color: #00d4ff;
+      font-size: 2rem;
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      color: #7ecfee;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      letter-spacing: 1px;
+    }
+    .tp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 900px;
+    }
+    .tp-card {
+      background: #111827;
+      border: 1px solid #1e3a5f;
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.3s, transform 0.2s, box-shadow 0.3s;
+      display: block;
+    }
+    .tp-card:hover {
+      border-color: #00d4ff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0, 212, 255, 0.12);
+    }
+    .tp-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .tp-card .num {
+      color: #00d4ff;
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.4rem;
+    }
+    .tp-card h2 {
+      color: #e0e6f0;
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+    .tp-card p {
+      color: #7ecfee;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+    }
+    .tag {
+      background: rgba(0, 212, 255, 0.1);
+      color: #00d4ff;
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+    }
+    footer {
+      margin-top: 3rem;
+      color: #4a6a8a;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+    footer span { color: #00d4ff; }
+  </style>
+</head>
+<body>
+
+  <h1>🛡️ TPs HTML</h1>
+  <p class="subtitle">Étudiant Ingénieur – ENSET Mohammedia</p>
+
+  <div class="tp-grid">
+
+    <a class="tp-card" href="tp1.html">
+      <span class="icon">👨‍💻</span>
+      <p class="num">TP 1</p>
+      <h2>CV Personnel</h2>
+      <p>Page de présentation personnelle avec compétences, formations et liens vers les plateformes de cybersécurité.</p>
+      <div class="tag-list">
+        <span class="tag">HTML sémantique</span>
+        <span class="tag">CSS Grid</span>
+        <span class="tag">Accessibilité</span>
+      </div>
+    </a>
+
+    <a class="tp-card" href="tp2.html">
+      <span class="icon">📋</span>
+      <p class="num">TP 2</p>
+      <h2>Formulaire d'inscription</h2>
+      <p>Formulaire complet avec validation HTML5 et JavaScript : âge minimum, force du mot de passe, confirmation.</p>
+      <div class="tag-list">
+        <span class="tag">Formulaires HTML5</span>
+        <span class="tag">Validation JS</span>
+        <span class="tag">ARIA</span>
+      </div>
+    </a>
+
+    <a class="tp-card" href="site/index.html">
+      <span class="icon">🌐</span>
+      <p class="num">TP 3</p>
+      <h2>Site NetGuard</h2>
+      <p>Site web multi-pages pour une entreprise fictive de cybersécurité : accueil, services, galerie, contact.</p>
+      <div class="tag-list">
+        <span class="tag">Multi-pages</span>
+        <span class="tag">CSS Variables</span>
+        <span class="tag">Responsive</span>
+      </div>
+    </a>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 <span>Étudiant</span> ENSET Mohammedia – Travaux Pratiques HTML/CSS</p>
+  </footer>
+
+</body>
+</html>
